@@ -1,2 +1,34 @@
 # dcit201-assignment1-java--22464700-
-Twum Caleb Samuel- 22464700
+a. Twum Caleb Samuel- 22464700
+
+
+b. https://github.com/STC-63/dcit201-assignment1-java--22464700-.git
+
+
+c. Encapsulation:
+run cd q1-encapsulation in the teminal to make sure you're in the right folder then run javac MoMoWallet.java.
+
+
+d. Output(Encapsulation) java WalletTest
+ javac *.java         
+>> java WalletTest
+Valid deposit: true
+Deposit of 0: false
+Wrong PIN: false
+Good withdrawal: true
+Transfer to Caleb: true
+Transfer to self: false
+Transfer to null: false
+More than balance: false
+Over daily limit: false
+Change PIN, wrong old PIN: false
+Change PIN, bad new PIN: false
+Change PIN, valid: true
+Caught: Invalid phone number. It must be a 10-digit number.
+Esther Mensah (024****567): GHS 7200.00
+Caleb Boateng (020****543): GHS 300.00
+
+e. Question 1: Encapsulation
+The is no setBalance() because  all changes to the balance should be made via deposit(), withdraw() and transfer(). All of these methods apply various checks before allowing the balance to change. If there were a simple setter, then any other class could change the balance to whatever it wished, ignoring all the checks. 
+Similarly, there is no getPin() method, as this would reveal the PIN. The class applies its own checks on the PIN supplied, so there is no need for external classes to access it. 
+If balance were a public field, then other code could simply assign an arbitrarily large (or negative) number to wallet.balance. It would ignore the need for a valid PIN, the maximum amount per day, and the maximum number of transactions. 
