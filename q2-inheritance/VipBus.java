@@ -1,6 +1,6 @@
-// Name: <your full name>
-// Student ID: <your ID>
-// Question: 2
+// Name: Twum Caleb Samuel
+// Student ID: 22464700
+// Question: Q2-Inheritance
 
 public class VipBus extends IntercityBus {
 

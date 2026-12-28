@@ -1,6 +1,6 @@
-// Name: <your full name>
-// Student ID: <your ID>
-// Question: 4
+// Name: Twum Caleb Samuel
+// Student ID: 22464700
+// Question: Q4-Abstraction
 
 public class PushNotification extends Notification {
 
