@@ -33,7 +33,7 @@ The is no setBalance() because  all changes to the balance should be made via de
 Similarly, there is no getPin() method, as this would reveal the PIN. The class applies its own checks on the PIN supplied, so there is no need for external classes to access it. 
 If balance were a public field, then other code could simply assign an arbitrarily large (or negative) number to wallet.balance. It would ignore the need for a valid PIN, the maximum amount per day, and the maximum number of transactions. 
 
-Question 2 (Inheritance)
+
 ## Question 2: Inheritance
 
 ### Class hierarchy
