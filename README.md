@@ -60,3 +60,21 @@ Taxi.java:28: error: getRegistrationNumber() in Taxi cannot override getRegistra
 The compiler rejects this because getRegistrationNumber() is declared final
 in Vehicle. A final method cannot be overridden by any subclass. This makes
 sure no vehicle type can change how its registration number is reported.
+
+ Question 3: Polymorphism
+
+### Compile-time polymorphism
+Payroll has two calculateBonus methods with the same name but different
+parameters: calculateBonus(Employee e) and
+calculateBonus(Employee e, double percent). This is overloading. The compiler
+chooses which one to call from the arguments.
+
+### Run-time polymorphism
+HourlyEmployee and CommissionEmployee override calculatePay() and getRole(),
+and Intern overrides getRole(). This is overriding. Java chooses the method
+while the program runs. It happens in toString() and totalPayroll().
+
+### Why each employee prints the correct role
+The array type Employee[] only controls which methods the code is allowed to
+call. Each element still refers to its real object, such as an Intern. When
+getRole() is called, Java runs the version belonging to that real object.
