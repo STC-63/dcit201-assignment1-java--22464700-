@@ -32,3 +32,31 @@ e. Question 1: Encapsulation
 The is no setBalance() because  all changes to the balance should be made via deposit(), withdraw() and transfer(). All of these methods apply various checks before allowing the balance to change. If there were a simple setter, then any other class could change the balance to whatever it wished, ignoring all the checks. 
 Similarly, there is no getPin() method, as this would reveal the PIN. The class applies its own checks on the PIN supplied, so there is no need for external classes to access it. 
 If balance were a public field, then other code could simply assign an arbitrarily large (or negative) number to wallet.balance. It would ignore the need for a valid PIN, the maximum amount per day, and the maximum number of transactions. 
+
+Question 2 (Inheritance)
+## Question 2: Inheritance
+
+### Class hierarchy
+
+```
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### Overriding getRegistrationNumber() in Taxi
+
+```
+(javac *.java
+Taxi.java:28: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error)
+```
+
+The compiler rejects this because getRegistrationNumber() is declared final
+in Vehicle. A final method cannot be overridden by any subclass. This makes
+sure no vehicle type can change how its registration number is reported.
