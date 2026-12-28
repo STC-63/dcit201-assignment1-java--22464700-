@@ -61,7 +61,7 @@ The compiler rejects this because getRegistrationNumber() is declared final
 in Vehicle. A final method cannot be overridden by any subclass. This makes
 sure no vehicle type can change how its registration number is reported.
 
- Question 3: Polymorphism
+ ## Question 3: Polymorphism
 
 ### Compile-time polymorphism
 Payroll has two calculateBonus methods with the same name but different
@@ -78,3 +78,32 @@ while the program runs. It happens in toString() and totalPayroll().
 The array type Employee[] only controls which methods the code is allowed to
 call. Each element still refers to its real object, such as an Intern. When
 getRole() is called, Java runs the version belonging to that real object.
+
+
+
+## Question 4: Abstraction
+
+### Trying new Notification(...)
+
+```
+(javac *.java
+NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
+        new Notification("0241234567", "Test");
+        ^
+NotificationTest.java:9: error: Notification is abstract; cannot be instantiated
+        new Notification("0241234567", "Test");
+        ^
+2 errors)
+```
+
+Notification is abstract, so Java will not create an object of it. Its methods
+getChannel(), isValidRecipient() and getCost() have no body. Only a subclass
+that writes them can be created.
+
+### Abstract class and interface
+Notification is an abstract class because every channel shares data (recipient
+and message) and code (the getters and send()).
+
+Schedulable is an interface because it only describes an ability. SMS and email
+can be scheduled but push cannot. A class can extend only one class, but it can
+implement interfaces as well.
